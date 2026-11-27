@@ -13,7 +13,7 @@
   <header>
     <p class="publisher">ALIMIND LABS · GOPost</p>
     <h1>Privacy Policy</h1>
-    <p class="meta">Updated <time datetime="2026-11-16">16 November 2026</time></p>
+    <p class="meta">Updated <time datetime="2026-11-27">27 November 2026</time></p>
   </header>
   <aside class="summary" aria-label="Development status">
     <p><strong>Development release.</strong> GOPost's online workspace and selected social integrations are available for development testing. Optional AI requests are available only when the relevant backend configuration and request-specific consent are enabled. Automatic retention/deletion processing requires a separately activated scheduled job. Until then, use the support email for online-data deletion requests. The separate Task Reminders application remains covered by <a href="https://gopost72-sketch.github.io/gopost-policies/index.html">its own privacy policy</a>.</p>
@@ -108,6 +108,27 @@
   <section aria-labelledby="release">
     <h2 id="release">11. Release status</h2>
     <p>The account-deletion and retention workflow is implemented in source and requires deployment with a scheduled lifecycle job. Production provider/region verification, platform permission review, working in-app policy links and consent, and matching store disclosures remain release requirements. The public deletion-request page provides an email route while automation is unavailable. The production release must match this policy and include the listed controls before activation.</p>
+  </section>
+  <section aria-labelledby="billing">
+    <h2 id="billing">Google Play billing and subscription privacy</h2>
+    <p><strong>Billing availability:</strong> Subscription checkout is not currently active. The following describes processing when billing is enabled.</p>
+    <h3>Google Play subscriptions and purchase verification</h3>
+    <p>GOPost is a product of Alimind Labs. When you choose a paid plan, Google Play handles checkout and payment processing under its own terms and privacy policy. GOPost does not collect your full payment-card number, CVV, UPI PIN or banking password.</p>
+    <p>To verify a purchase, restore access and apply the correct plan limits, GOPost processes a Google Play purchase token, subscription product and plan information, subscription status, start and expiry times, verification records, and an identifier derived from your GOPost account. GOPost sends the purchase token to Google&#39;s Android Publisher service and receives the current subscription information. An obfuscated account identifier is supplied to Google Play to associate checkout with the correct GOPost account. This identifier is pseudonymous, not anonymous.</p>
+    <p>Our backend runs on Render and stores billing records in our Firebase/Google Cloud project. Purchase tokens stored in GOPost&#39;s private workspace records are encrypted. Access is checked against the signed-in GOPost account. Google Play subscription notifications are delivered through Google Cloud Pub/Sub to the backend so that changes such as renewals, cancellations, expiry and revoked purchases can be verified. Notifications do not themselves grant paid access; GOPost verifies the current purchase information with Google.</p>
+    <p>GOPost uses this information to provide the purchased service, restore eligible purchases, acknowledge completed purchases, enforce subscription limits and prevent purchase replay or use of the same purchase across different GOPost accounts. A pending payment does not activate a paid plan. Purchase restoration requires the appropriate Google Play account and the GOPost account associated with the purchase.</p>
+    <h3>Billing records and account deletion</h3>
+    <p>GOPost keeps the encrypted purchase token and account-linked billing records to operate and restore the subscription. When GOPost account deletion is completed, its workspace billing records, encrypted purchase token and billing-account lookup binding are removed.</p>
+    <p>Minimal opaque hashes of purchase tokens and an obfuscated account identifier, together with a superseded-purchase marker where applicable, remain in a separate fraud-prevention record. These records do not contain the raw purchase token, email address or Firebase user ID. They remain pseudonymous identifiers and are retained to prevent reuse or transfer of old purchases after deletion. The current implementation has no automatic expiry for these fraud-prevention records. Google Play separately retains its own transaction records under Google&#39;s policies.</p>
+    <p>Deleting your GOPost account or uninstalling GOPost does not cancel a Google Play subscription. Cancel any auto-renewing subscription in Google Play before deleting your GOPost account if you want future renewals to stop. GOPost account deletion does not itself request a refund. Refund requests are subject to Google Play&#39;s applicable process and policies.</p>
+    <p>For privacy or billing questions, contact gopost72@gmail.com.</p>
+    <h3>Plan and trial information</h3>
+    <p>Google Play displays the applicable localized price, billing period and purchase conditions before confirmation.</p>
+    <p>Basic and Professional monthly/yearly plans and Corporate monthly renew automatically unless cancelled through Google Play. Cancellation normally stops future renewal; eligible access continues until the verified expiry, subject to payment status, refunds or revocation.</p>
+    <p>Corporate yearly is a one-year prepaid plan with no automatic renewal. Renew manually after expiry. GOPost does not currently offer an active prepaid-plan top-up checkout inside the app.</p>
+    <p>Annual billing does not make monthly usage allowances annual: the plan&#39;s usage allowances reset monthly according to the subscription cycle.</p>
+    <p>GOPost&#39;s independent ten-day trial for new users begins after the first successful social-account connection. Existing users retain their previously assigned trial end date. The trial does not automatically convert into a paid subscription or charge a payment method.</p>
+    <p>Deleting the GOPost account does not cancel an auto-renewing Play subscription. Manage cancellation in Google Play.</p>
   </section>
   <section aria-labelledby="contact">
     <h2 id="contact">12. Contact</h2>
